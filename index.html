@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f47b20" />
+  <title>Food Sort Puzzle</title>
+  <script type="module" crossorigin src="/food-sort-puzzle/assets/index-DqlgizeP.js"></script>
+  <link rel="stylesheet" crossorigin href="/food-sort-puzzle/assets/index-C02TM5l6.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <section id="loading-screen" class="screen loading-screen is-active" aria-label="加载中">
+      <div class="loading-card">
+        <img class="loading-logo" src="/food-sort-puzzle/assets/loading_logo-DbMqrC6w.png" alt="Food Sort Puzzle" />
+        <div class="loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loading-bar">
+          <div class="loading-bar__base"></div>
+          <div class="loading-bar__fill" id="loading-fill"></div>
+        </div>
+        <p class="loading-text">正在备餐 <span id="loading-percent">0%</span></p>
+      </div>
+    </section>
+
+    <section id="home-screen" class="screen home-screen" aria-label="首页">
+      <div class="home-panel">
+        <div class="home-logo-wrap">
+          <img class="home-logo" src="/food-sort-puzzle/assets/loading_logo-DbMqrC6w.png" alt="Food Sort Puzzle" />
+        </div>
+        <p class="home-subtitle">戳破气泡，把美味送进对应餐盘</p>
+        <div class="home-actions">
+          <button id="start-btn" class="btn btn--primary" type="button">开始营业</button>
+          <button id="how-btn" class="btn btn--ghost" type="button">玩法说明</button>
+        </div>
+        <div class="level-heading">
+          <span>选择关卡</span>
+          <span id="unlocked-label">已解锁 1 / 12</span>
+        </div>
+        <div id="level-select" class="level-select" aria-label="关卡列表"></div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen" aria-label="游戏关卡">
+      <header class="game-header">
+        <button id="back-btn" class="icon-btn" type="button" aria-label="返回首页">‹</button>
+        <div class="level-pill">第 <strong id="hud-level">1</strong> 关</div>
+        <div class="hud-stats">
+          <span>剩余 <strong id="hud-remaining">0</strong></span>
+          <span>步数 <strong id="hud-moves">0</strong></span>
+        </div>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="重新开始本关">↻</button>
+      </header>
+
+      <div id="bubble-field" class="bubble-field" aria-label="食物气泡区域"></div>
+
+      <section class="counter-panel" aria-label="临时餐台">
+        <div class="panel-title">
+          <span>临时餐台</span>
+          <span class="panel-title__hint">点击亮起的食物送进餐盘</span>
+        </div>
+        <div id="counter-slots" class="counter-slots"></div>
+      </section>
+
+      <section class="order-panel" aria-label="今日订单">
+        <div class="panel-title">
+          <span>今日订单</span>
+          <span id="queue-label" class="panel-title__hint">待上架 0 单</span>
+        </div>
+        <div id="trays" class="trays" aria-label="餐盘订单"></div>
+        <div id="queue-preview" class="queue-preview" aria-label="待上架订单预览"></div>
+      </section>
+
+      <footer class="power-bar">
+        <button id="sort-power-btn" class="power-btn" type="button">
+          <span class="power-btn__icon">✨</span>
+          <span class="power-btn__label">整理</span>
+          <span id="sort-power-count" class="power-btn__count">3</span>
+        </button>
+        <button id="shuffle-power-btn" class="power-btn" type="button">
+          <span class="power-btn__icon">🔀</span>
+          <span class="power-btn__label">重排</span>
+          <span id="shuffle-power-count" class="power-btn__count">2</span>
+        </button>
+      </footer>
+    </section>
+
+    <div id="overlay" class="overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <div class="overlay-card">
+        <div id="overlay-emoji" class="overlay-emoji">🍔</div>
+        <h2 id="overlay-title">标题</h2>
+        <p id="overlay-message">说明</p>
+        <div class="overlay-actions">
+          <button id="overlay-secondary" class="btn btn--ghost" type="button">返回</button>
+          <button id="overlay-primary" class="btn btn--primary" type="button">继续</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+</body>
+</html>
